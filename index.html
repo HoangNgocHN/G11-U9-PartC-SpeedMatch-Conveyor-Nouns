@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Match - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       START SCREEN
+       ════════════════════════════════ -->
+  <div id="start-screen">
+    <div class="conveyor-icon">&#9881;</div>
+    <h1>Speed Match</h1>
+    <p class="subtitle">Unit 9 - Social Issues | Sentence Selection</p>
+    <div class="start-info">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Each card shows a word and a sentence</li>
+        <li>Press ✓ if the sentence matches the word's meaning</li>
+        <li>Press ✗ if the sentence does NOT match</li>
+        <li>Answer before the timer runs out!</li>
+        <li>Speed increases — cards 1-7: 5s, 8-14: 4s, 15-20: 3s</li>
+        <li>Build streaks for bonus points (3+ correct = +5 bonus)</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startGame()">Start Conveyor</button>
+  </div>
+
+  <!-- ════════════════════════════════
+       GAME SCREEN
+       ════════════════════════════════ -->
+  <div id="game-screen">
+    <div class="game-container">
+
+      <!-- Top bar -->
+      <div class="top-bar">
+        <div class="score-display">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="score-value">0</span>
+        </div>
+        <div class="streak-display" id="streak-display"></div>
+        <div class="card-count" id="card-count">0 / 20 completed</div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- Conveyor lane -->
+      <div class="conveyor-lane" id="conveyor-lane">
+        <div class="match-card" id="match-card">
+          <!-- Timer -->
+          <div class="timer-bar-track">
+            <div class="timer-bar-fill" id="timer-fill"></div>
+          </div>
+
+          <!-- Card content -->
+          <div class="card-question">Does this sentence show</div>
+          <div class="card-word" id="card-word"></div>
+          <div class="card-def" id="card-def"></div>
+          <div class="card-sentence" id="card-sentence"></div>
+
+          <!-- Action buttons -->
+          <div class="action-buttons">
+            <button class="action-btn no-match-btn" onclick="answer(false)">
+              ✗
+            </button>
+            <button class="action-btn match-btn" onclick="answer(true)">
+              ✓
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       END SCREEN
+       ════════════════════════════════ -->
+  <div id="end-screen">
+    <div class="end-card">
+      <div class="trophy" id="end-emoji">&#127942;</div>
+      <h2>Conveyor Complete!</h2>
+      <p class="end-sub">All 20 cards processed. Here are your results:</p>
+
+      <div class="end-stats">
+        <div class="end-stat">
+          <div class="stat-num" id="final-score">0</div>
+          <div class="stat-label">Score</div>
+        </div>
+        <div class="end-stat">
+          <div class="stat-num" id="final-streak">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+        <div class="end-stat">
+          <div class="stat-num" id="final-accuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <!-- Vocab review (all 10 words + meanings + correct sentences) -->
+      <div class="vocab-review">
+        <h4>Vocabulary Review — All Words &amp; Meanings</h4>
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Word</th>
+              <th>Meaning</th>
+              <th>Correct Sentence</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+
+      <button class="btn" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════ -->
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
